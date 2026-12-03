@@ -1,13 +1,18 @@
 {
   "name": "Ministry Tracker",
   "short_name": "Ministry",
-  "start_url": "./",
+  "description": "Track crusades, conferences, church plants and ministry finances.",
+  "start_url": "./index.html",
   "scope": "./",
+  "id": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#1b2455",
   "theme_color": "#1b2455",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

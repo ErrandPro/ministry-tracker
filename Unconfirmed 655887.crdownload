@@ -1,0 +1,58 @@
+var CACHE = 'ministry-shell-v3';
+var SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js';
+var SHELL = [
+  './', 'index.html', 'styles.css', 'app.js', 'ministry.js', 'config.js',
+  'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'
+];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      // Add files one by one so a single missing file does not break the install.
+      var jobs = SHELL.map(function (u) { return c.add(u).catch(function () {}); });
+      // The Supabase library lives on a CDN; cache it so the app can start offline.
+      jobs.push(fetch(new Request(SUPABASE_CDN, { mode: 'no-cors' })).then(function (r) { return c.put(SUPABASE_CDN, r); }).catch(function () {}));
+      return Promise.all(jobs);
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    })
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+
+  // Supabase library: cache first (version is pinned in the URL).
+  if (req.url === SUPABASE_CDN) {
+    e.respondWith(caches.match(SUPABASE_CDN).then(function (hit) { return hit || fetch(req); }));
+    return;
+  }
+
+  // Everything else cross-origin (Supabase API, etc.) is left alone.
+  if (url.origin !== self.location.origin) return;
+
+  // Our own files: network first, fall back to cache when offline.
+  e.respondWith(
+    fetch(req).then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined);
+      });
+    })
+  );
+});
