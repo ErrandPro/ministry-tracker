@@ -86,3 +86,20 @@ input:focus { border-color: var(--gold); outline: none; }
 @media (prefers-color-scheme: dark) { .back { color: var(--gold); } }
 .page h1 { font-family: var(--serif); margin: 0 0 8px; }
 .page p { color: var(--muted); }
+
+/* Ministry pages */
+.muted { color: var(--muted); }
+.pill { background: var(--gold); color: #1b2455; font-weight: 700; padding: 8px 16px; border-radius: 999px; text-decoration: none; }
+.card { display: block; background: var(--white); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: var(--text); text-decoration: none; border-left: 5px solid var(--gold); }
+.card b { display: block; font-family: var(--serif); font-size: 1.1rem; }
+.card span, .card small { color: var(--muted); font-size: .9rem; }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.stat { background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 8px; text-align: center; text-decoration: none; font-size: .8rem; }
+.stat b { display: block; color: var(--gold); font-size: 1.05rem; margin-top: 4px; }
+h2 { font-family: var(--serif); margin: 26px 0 10px; }
+textarea, select { width: 100%; padding: 14px; font-size: 1rem; border: 2px solid var(--muted); border-radius: 10px; background: var(--white); color: var(--text); font-family: inherit; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--muted); }
+.kv span:first-child { color: var(--muted); }
+.x { background: none; border: 0; color: var(--danger); font-weight: 600; cursor: pointer; padding: 6px 0; }
+.btn.danger { background: transparent; color: var(--danger); border: 2px solid var(--danger); }

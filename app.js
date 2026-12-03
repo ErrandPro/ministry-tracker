@@ -151,9 +151,10 @@
     if (approved === null) { renderError('Could not check your account. Check your connection.'); return; }
     if (!approved) { renderPending(session.user.email); return; }
 
-    var page = (location.hash || '#/').replace('#/', '');
-    var tile = TILES.filter(function (t) { return t.key === page; })[0];
-    if (tile) renderPlaceholder(tile); else renderDashboard();
+    var parts = (location.hash || '#/').replace('#/', '').split('/');
+    var tile = TILES.filter(function (t) { return t.key === parts[0]; })[0];
+    if (tile && window.Ministry) window.Ministry.render(parts, app, db, esc, money);
+    else if (tile) renderPlaceholder(tile); else renderDashboard();
   }
 
   async function signOut() {

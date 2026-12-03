@@ -1,5 +1,5 @@
-var CACHE = 'ministry-shell-v1';
-var SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.json'];
+var CACHE = 'ministry-shell-v2';
+var SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'ministry.js', 'config.js', 'manifest.json'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }));
